@@ -10,7 +10,7 @@
 > - [기술 스택](#기술-스택)
 
 ## 설계문서
-> - [모델 API 설계](모델_API_설계)
+> - [모델 API 설계](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/%EB%AA%A8%EB%8D%B8-API-%EC%84%A4%EA%B3%84)
 > - [모델 추론 성능 최적화]()
 > - [서비스 아키텍처 모듈화]()
 
