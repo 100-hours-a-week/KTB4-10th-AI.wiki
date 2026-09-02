@@ -1,8 +1,8 @@
 ## 목차
-> - [1.엔드포인트 목록](#1.엔드포인트-목록)
-> - [2.API 명세서](#2.API-명세서)
+> - [1.엔드포인트 목록](#1-엔드포인트-목록)
+> - [2.API 명세서](#2-API-명세서)
 
-## 1.엔드포인트 목록
+## 1. 엔드포인트 목록
 
 Request Method | URL | 기능 설명
 -- | -- | --
@@ -13,7 +13,7 @@ POST | /guidebook/{id}/regenerate | 가이드북 재생성
 POST | /region/recommend | 가이드북 지역 추천
 GET | /health | 서버 상태 확인
 
-## 2.API 명세서
+## 2. API 명세서
 
 ### 1) `POST` `/guidebook/generate`
 
