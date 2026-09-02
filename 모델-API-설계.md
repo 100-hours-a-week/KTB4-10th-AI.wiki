@@ -9,16 +9,13 @@ POST | /guidebook/{id}/regenerate | 가이드북 재생성
 POST | /region/recommend | 가이드북 지역 추천
 GET | /health | 서버 상태 확인
 
-
-<!-- notionvc: 596e4696-6c2a-4580-9256-e9fbd9715200 -->
-
-
 ## 2. API의 입력과 출력 형식에 대한 명세서
 
 ### 1) `POST` `/guidebook/generate`
 
 - 입력된 정보(지역,기간,동행,인원수,취향)를 바탕으로 가이드북을 생성한다.
-요청
+
+#### 요청
 
 헤더 
 
@@ -57,7 +54,9 @@ preferences.travel_style | string[] | x | 취향 여행스타일
   }
 }
 ```
-응답 202 Accepted 
+#### 응답 
+
+202 Accepted 
 
 요청 받았지만 아직 처리가 완료되지 않음 (비동기)
 ```
@@ -121,13 +120,138 @@ preferences.travel_style | string[] | x | 취향 여행스타일
   "data": null
 }
 ```
+### 2) `GET` `/guidebook/{id}`
 
+#### 요청
 
+헤더
 
+- `X-Internal-Api-Key: {내부 인증키}`
 
+**Body**: 없음
 
+Path Parameter : generating_job_id
 
+#### 응답
 
+200 processing
+```
+{
+  "message": "guidebook_processing",
+  "data": {
+		"generating_job_id": "job_12345",
+		"status": "processing",
+		"progress": {
+			"current_step": "building_itinerary",
+			"completed": 2,
+			"total": 4,
+			"percent": 65,
+			"steps": [
+					{ "key": "finding_places", "label": "취향에 맞는 장소 찾는 중", "state": "done" },
+					{ "key": "checking_events", "label": "기간 중 행사 확인하는 중", "state": "done" },
+					{ "key": "building_itinerary", "label": "3일 일정 짜는 중", "state": "running" },
+					{ "key": "writing_reasons", "label": "추천 이유 쓰는 중", "state": "pending" }
+				]
+			}
+  }
+}
+```
+200 completed
+```
+{
+  "message": "guidebook_completed",
+  "data": {
+	 {
+  "guidebook_id": "gb_12345",
+  "generating_job_id": "job_12345",
+  "status": "completed",
+  "summary": {
+    "region": "경주",
+    "period": "26.10.12 - 26.10.14",
+    "duration_label": "2박 3일 · 2명",
+  },
+  "days": [
+    { "day": 1, "representative": "첨성대",   "place_count": 4 },
+    { "day": 2, "representative": "감은사지", "place_count": 4 },
+    { "day": 3, "representative": "교촌마을", "place_count": 3 }
+  ],
+  "content_html": "<article class=\"guidebook\">…</article>",
+  "itinerary": [
+    {
+      "day": 1,
+      "date": "2026-10-12",
+      "places": [
+        {
+          "order": 1,
+          "time": "09:00",
+          "place_id": "pl_8823",
+          "content_id": "126508",
+          "name": "첨성대",
+          "category": "문화",
+          "description": "동양에서 가장 오래된 천문대",
+          "reason": "조용한 곳을 선호하셔서 이른 아침으로 배치했어요",
+          "tip": "오전 9시 이전이면 한산해요",
+          "duration_minutes": 60,
+          "address": "경상북도 경주시 인왕동",
+          "coordinates": { "lat": 35.8347, "lng": 129.2190 },
+          "image_url": "https://…/126508.jpg",
+          "source": "tourapi"
+        }
+      ]
+    }
+  ],
+  "events": [
+    { "event_id": "ev_221", "name": "신라문화제", "period": "26.10.12 - 26.10.14", "venue": "경주엑스포대공원" }
+  ],
+ 
+}
+  }
+}
+```
+200 failed
+```
+{
+  "message": "guidebook_failed",
+  "data": {
+	  {
+	  "generating_job_id": "job_12345",
+	  "status": "failed",
+	  "steps": [
+	    { "key": "finding_places",     "label": "장소 찾는 중",       "state": "done" },
+	    { "key": "checking_events",    "label": "행사 확인하는 중",   "state": "done" },
+	    { "key": "building_itinerary", "label": "일정 짜는 중",       "state": "failed" },
+	    { "key": "writing_reasons",    "label": "추천 이유 쓰는 중",  "state": "pending" }
+	  ],
+	  "error": {
+	    "type": "timeout",
+	    "message": "일정 생성 중 시간이 초과되었습니다."
+	  },
+	  "retry_count": 0
+	}
+  }
+}
+```
+401 Unauthorized
+```
+{
+"message": "unauthorized",
+"data": null
+}
+```
+404 Not Found
+```
+{
+"message": "guidebook_not_found",
+"data": null
+}
+```
+500 Internal Server Error
+```
+{
+"message": "internal_server_error",
+"data": null
+}
+```
 
 
 ## 3. 해당 API가 서비스 전체 구조에서 차지하는 역할과 연동 관계에 대한 설명
