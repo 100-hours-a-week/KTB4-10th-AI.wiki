@@ -367,7 +367,84 @@ feedback | string | o | 수정 요청 내용, 최대 200자
   "data": null
 }
 ```
+### 5) `POST` `/region/recommend`
 
+요청
+
+**헤더**
+
+- `Content-Type: application/json`
+- `X-Internal-Api-Key: {내부 인증키}`
+
+**Body**
+
+필드 | 타입 | 필수 | 설명
+-- | -- | -- | --
+preferences.large_category | string[] | o | 취향 대분류, 최소 1개
+preferences.mid_category | object | o | 취향 중분류. 대분류명을 key로 하는 객체
+preferences.travel_style | string[] | x | 여행 스타일
+duration_days | integer | o | 여행 일수
+
+```
+{
+  "preferences": {
+    "large_category": ["String"],
+    "mid_category": {"대분류명": ["String"]},
+    "travel_style": ["String"]
+  },
+  "duration_days": Integer
+}
+```
+응답
+
+200
+```
+{
+  "message": "region_recommended",
+  "data": {
+	  "regions": [
+	    {"name": "경주", "province": "경상북도", "city": "경주시", "recommend_reason": "..."},
+		    ...],
+	  "selection_mode": "personalized"
+	}
+}
+```
+400 필수 항목이 누락되었습니다.
+```
+{
+  "message": "missing_required_field",
+  "data": null
+}
+```
+400 선택한 대분류에 해당하는 중분류가 없습니다.
+```
+{
+  "message": "invalid_preference_mapping",
+  "data": null
+}
+```
+### 6) `GET` `/health`
+
+요청
+
+없음
+
+응답
+
+200
+```
+{
+  "message" : "health_ok",
+  "data" : null
+}
+```
+503 (서버 이상, 예: DB 연결 끊김 등)
+```
+{
+  "message" : "service_unavailable",
+  "data" : null
+}
+```
 
 ## 3. 해당 API가 서비스 전체 구조에서 차지하는 역할과 연동 관계에 대한 설명
 
