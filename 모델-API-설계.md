@@ -252,7 +252,7 @@ Path Parameter : generating_job_id
 "data": null
 }
 ```
-#### 3) `POST` `/guidebook/{id}/retry`
+### 3) `POST` `/guidebook/{id}/retry`
 
 요청
 
@@ -299,6 +299,75 @@ Path Parameter : generating_job_id
   "data": null
 }
 ```
+### 4) `POST` `/guidebook/{id}/regenerate`
+
+요청
+
+**헤더**
+
+- `Content-Type: application/json`
+- `X-Internal-Api-Key: {내부 인증키}`
+
+**Path Parameter**
+
+
+필드 | 타입 | 필수 | 설명
+-- | -- | -- | --
+id | string | o | 수정할 가이드북 ID (completed 상태여야 함)
+
+Body
+
+필드 | 타입 | 필수 | 설명
+-- | -- | -- | --
+title | string | x | 수정할 제목, 최대 15자
+feedback | string | o | 수정 요청 내용, 최대 200자
+```
+{
+  "title": "경주",
+  "feedback": "취향과 안 맞아요 내 취향하고 맞지 않는 것 같아"
+}
+```
+응답
+
+202 Accepted
+```
+{
+  "message": "regenerate_accepted",
+  "data": {
+	  "generating_job_id": "job_12345",
+	  "status": "pending"
+  }
+}
+```
+400 feedback은 필수로 입력해야 합니다.
+```
+{
+  "message": "missing_required_field",
+  "data": null
+}
+```
+404 존재하지 않는 가이드북입니다.
+```
+{
+  "message": "guidebook_not_found",
+  "data": null
+}
+```
+409 완료된 가이드북만 수정할 수 있습니다.
+```
+{
+  "message": "invalid_state",
+  "data": null
+}
+```
+422 생성 횟수를 모두 사용했습니다.
+```
+{
+  "message": "quota_exceeded",
+  "data": null
+}
+```
+
 
 ## 3. 해당 API가 서비스 전체 구조에서 차지하는 역할과 연동 관계에 대한 설명
 
