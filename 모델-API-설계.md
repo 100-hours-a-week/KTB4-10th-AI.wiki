@@ -252,7 +252,53 @@ Path Parameter : generating_job_id
 "data": null
 }
 ```
+#### 3) `POST` `/guidebook/{id}/retry`
 
+요청
+
+**헤더**
+
+- `X-Internal-Api-Key: {내부 인증키}`
+
+**Body**: 없음
+
+**Path Parameter :** generating_job_id
+
+응답
+
+202 Accepted
+```
+{
+  "message": "retry_accepted",
+  "data": {
+	  "generating_job_id": "job_12345",
+	  "status": "pending",
+	  "retry_count": 1,
+	  "resume_from": "building_itinerary"
+  }
+}
+```
+404 존재하지 않는 가이드북
+```
+{
+  "message": "guidebook_not_found",
+  "data": null
+}
+```
+409 실패한 가이드북만 재시도할 수 있음
+```
+{
+  "message": "invalid_state",
+  "data": null
+}
+```
+409 재시도는 최대 3회까지 가능
+```
+{
+  "message": "retry_limit_exceeded",
+  "data": null
+}
+```
 
 ## 3. 해당 API가 서비스 전체 구조에서 차지하는 역할과 연동 관계에 대한 설명
 
