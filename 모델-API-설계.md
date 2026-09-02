@@ -447,5 +447,26 @@ duration_days | integer | o | 여행 일수
 ```
 
 ## 3. 해당 API가 서비스 전체 구조에서 차지하는 역할과 연동 관계에 대한 설명
+### AI 서버
+
+AI서버는 서비스 전체에서 조건을 입력받아 가이드북을 생성하는 역할을 한다.
+
+백엔드 서버와 분리하여 AI 추론이 필요한 부분만 넘겨받아 처리한 후 결과를 돌려주는 독립된 역할이다.
+
+### 클라이언트, 백엔드, AI 서버 간 통신 구조
+
+AI 서버는 클라이언트와 직접 통신하지 않고 모든 요청은 백엔드를 거쳐서 AI 서버에 도달한다.
+
+상태 확인 또한 “클라이언트→백엔드”, “백엔드→AI서버” 두 겹의 폴링으로 이뤄진다.
+
+<img width="1440" height="298" alt="image" src="https://github.com/user-attachments/assets/5c1ff227-1d24-4524-b541-22b023c8f25d" />
+
+### AI 서버 내부 구조
+
+실제 장소 또는 행사 데이터는 외부 공공 API에서 가져온다.
+
+<img width="1520" height="1120" alt="image" src="https://github.com/user-attachments/assets/1e4af38f-3f81-40ee-8e1f-e6fe5b02fb35" />
+
+
 
 ## 4. API 호출 예시와 예시 응답 
