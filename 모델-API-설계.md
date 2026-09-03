@@ -71,7 +71,6 @@ preferences.travel_style | string[] | x | 취향 여행스타일
   "data": {
     "job_id": "job_12345",
     "status": "pending",
-    "estimated_seconds": 30,
     "remaining_quota": 4
   }
 }
@@ -87,6 +86,13 @@ preferences.travel_style | string[] | x | 취향 여행스타일
 ```
 {
   "message": "missing_required_field",
+  "data": null
+}
+```
+400 선택한 대분류에 해당하는 중분류가 없습니다.
+```
+{
+  "message": "invalid_preference_mapping",
   "data": null
 }
 ```
@@ -145,20 +151,17 @@ Path Parameter : generating_job_id
 {
   "message": "guidebook_processing",
   "data": {
-		"job_id": "job_12345",
-		"status": "processing",
-		"progress": {
-			"current_step": "building_itinerary",
-			"completed": 2,
-			"total": 4,
-			"percent": 65,
-			"steps": [
-					{ "key": "finding_places", "label": "취향에 맞는 장소 찾는 중", "state": "done" },
-					{ "key": "checking_events", "label": "기간 중 행사 확인하는 중", "state": "done" },
-					{ "key": "building_itinerary", "label": "3일 일정 짜는 중", "state": "running" },
-					{ "key": "writing_reasons", "label": "추천 이유 쓰는 중", "state": "pending" }
-				]
-			}
+	"job_id": "job_12345",
+	"status": "processing",
+	"progress": {
+		"current_step": "building_itinerary",
+		"steps": [
+			{ "key": "finding_places", "label": "취향에 맞는 장소 찾는 중", "state": "done" },
+			{ "key": "checking_events", "label": "기간 중 행사 확인하는 중", "state": "done" },
+			{ "key": "building_itinerary", "label": "3일 일정 짜는 중", "state": "running" },
+			{ "key": "writing_reasons", "label": "추천 이유 쓰는 중", "state": "pending" }
+		]
+	}
   }
 }
 ```
@@ -280,7 +283,6 @@ Path Parameter : generating_job_id
 	  "job_id": "job_12345",
 	  "status": "pending",
 	  "retry_count": 1,
-	  "resume_from": "building_itinerary"
   }
 }
 ```
@@ -411,7 +413,6 @@ duration_days | integer | o | 여행 일수
 	  "regions": [
 	    {"name": "경주", "province": "경상북도", "city": "경주시", "recommend_reason": "..."},
 		    ...],
-	  "selection_mode": "personalized"
 	}
 }
 ```
