@@ -133,7 +133,7 @@ preferences.travel_style | string[] | x | 취향 여행스타일
 }
 ```
 ### 2) `GET` `/guidebook/{id}`
-
+- 가이드북 생성 상태 조회 (생성중, 완료, 실패)
 #### 요청
 
 헤더
@@ -262,7 +262,7 @@ Path Parameter : generating_job_id
 }
 ```
 ### 3) `POST` `/guidebook/{job_id}/retry`
-
+- 가이드북 생성 실패시 재시도
 #### 요청
 
 **헤더**
@@ -308,6 +308,8 @@ Path Parameter : generating_job_id
 }
 ```
 ### 4) `POST` `/guidebook/{guidebook_id}/regenerate`
+
+- 가이드북 생성 후 수정 요청사항 반영하여 재생성
 
 #### 요청
 
@@ -377,6 +379,8 @@ feedback | string | o | 수정 요청 내용, 최대 200자
 ```
 ### 5) `POST` `/region/recommend`
 
+- 가이드북 지역 추천
+
 #### 요청
 
 **헤더**
@@ -431,6 +435,7 @@ duration_days | integer | o | 여행 일수
 }
 ```
 ### 6) `GET` `/health`
+- 서버 상태 확인. 지금 이 서버가 정상 동작하는가?
 
 #### 요청
 
@@ -445,7 +450,8 @@ duration_days | integer | o | 여행 일수
   "data" : null
 }
 ```
-503 (서버 이상, 예: DB 연결 끊김 등)
+503 Service Unavailable
+(서버 과부하, 의존하는 외부 서비스(LLM,DB) 다운, 배포/재시작 중)
 ```
 {
   "message" : "service_unavailable",
