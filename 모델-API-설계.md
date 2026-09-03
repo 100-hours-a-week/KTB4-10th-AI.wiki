@@ -9,9 +9,9 @@
 Request Method | URL | 기능 설명
 -- | -- | --
 POST | /guidebook/generate | 가이드북 생성 요청
-GET | /guidebook/{id} | 가이드북 상태 조회
-POST | /guidebook/{id}/retry | 가이드북 생성 실패시 재시도
-POST | /guidebook/{id}/regenerate | 가이드북 재생성
+GET | /guidebook/{job_id} | 가이드북 상태 조회
+POST | /guidebook/{job_id}/retry | 가이드북 생성 실패시 재시도
+POST | /guidebook/{guidebook_id}/regenerate | 가이드북 재생성
 POST | /region/recommend | 가이드북 지역 추천
 GET | /health | 서버 상태 확인
 
@@ -69,7 +69,7 @@ preferences.travel_style | string[] | x | 취향 여행스타일
 {
   "message": "guidebook_accepted",
   "data": {
-    "generating_job_id": "job_12345",
+    "job_id": "job_12345",
     "status": "pending",
     "estimated_seconds": 30,
     "remaining_quota": 4
@@ -115,7 +115,7 @@ preferences.travel_style | string[] | x | 취향 여행스타일
 {
   "message": "job_already_running",
   "data": {
-    "generating_job_id": "job_12345"
+    "job_id": "job_12345"
   }
 }
 ```
@@ -145,7 +145,7 @@ Path Parameter : generating_job_id
 {
   "message": "guidebook_processing",
   "data": {
-		"generating_job_id": "job_12345",
+		"job_id": "job_12345",
 		"status": "processing",
 		"progress": {
 			"current_step": "building_itinerary",
@@ -169,7 +169,7 @@ Path Parameter : generating_job_id
   "data": {
 	 {
   "guidebook_id": "gb_12345",
-  "generating_job_id": "job_12345",
+  "job_id": "job_12345",
   "status": "completed",
   "summary": {
     "region": "경주",
@@ -220,7 +220,7 @@ Path Parameter : generating_job_id
   "message": "guidebook_failed",
   "data": {
 	  {
-	  "generating_job_id": "job_12345",
+	  "job_id": "job_12345",
 	  "status": "failed",
 	  "steps": [
 	    { "key": "finding_places",     "label": "장소 찾는 중",       "state": "done" },
@@ -258,7 +258,7 @@ Path Parameter : generating_job_id
 "data": null
 }
 ```
-### 3) `POST` `/guidebook/{id}/retry`
+### 3) `POST` `/guidebook/{job_id}/retry`
 
 요청
 
@@ -277,7 +277,7 @@ Path Parameter : generating_job_id
 {
   "message": "retry_accepted",
   "data": {
-	  "generating_job_id": "job_12345",
+	  "job_id": "job_12345",
 	  "status": "pending",
 	  "retry_count": 1,
 	  "resume_from": "building_itinerary"
@@ -305,7 +305,7 @@ Path Parameter : generating_job_id
   "data": null
 }
 ```
-### 4) `POST` `/guidebook/{id}/regenerate`
+### 4) `POST` `/guidebook/{guidebook_id}/regenerate`
 
 요청
 
@@ -340,7 +340,7 @@ feedback | string | o | 수정 요청 내용, 최대 200자
 {
   "message": "regenerate_accepted",
   "data": {
-	  "generating_job_id": "job_12345",
+	  "job_id": "job_12345",
 	  "status": "pending"
   }
 }
