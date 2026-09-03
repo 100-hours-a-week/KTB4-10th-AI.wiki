@@ -263,7 +263,7 @@ Path Parameter : generating_job_id
 ```
 ### 3) `POST` `/guidebook/{job_id}/retry`
 
-요청
+#### 요청
 
 **헤더**
 
@@ -273,7 +273,7 @@ Path Parameter : generating_job_id
 
 **Path Parameter :** generating_job_id
 
-응답
+#### 응답
 
 202 Accepted
 ```
@@ -309,7 +309,7 @@ Path Parameter : generating_job_id
 ```
 ### 4) `POST` `/guidebook/{guidebook_id}/regenerate`
 
-요청
+#### 요청
 
 **헤더**
 
@@ -335,7 +335,7 @@ feedback | string | o | 수정 요청 내용, 최대 200자
   "feedback": "취향과 안 맞아요 내 취향하고 맞지 않는 것 같아"
 }
 ```
-응답
+#### 응답
 
 202 Accepted
 ```
@@ -377,7 +377,7 @@ feedback | string | o | 수정 요청 내용, 최대 200자
 ```
 ### 5) `POST` `/region/recommend`
 
-요청
+#### 요청
 
 **헤더**
 
@@ -403,7 +403,7 @@ duration_days | integer | o | 여행 일수
   "duration_days": Integer
 }
 ```
-응답
+#### 응답
 
 200
 ```
@@ -432,11 +432,11 @@ duration_days | integer | o | 여행 일수
 ```
 ### 6) `GET` `/health`
 
-요청
+#### 요청
 
 없음
 
-응답
+#### 응답
 
 200
 ```
