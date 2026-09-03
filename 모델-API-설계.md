@@ -466,7 +466,7 @@ AI 서버는 클라이언트와 직접 통신하지 않고 모든 요청은 백�
 
 상태 확인 또한 “클라이언트→백엔드”, “백엔드→AI서버” 두 겹의 폴링으로 이뤄진다.
 
-<img width="1440" height="298" alt="image" src="https://github.com/user-attachments/assets/5c1ff227-1d24-4524-b541-22b023c8f25d" />
+<img width="1440" height="460" alt="image" src="https://github.com/user-attachments/assets/a6bd22ff-0e5f-4191-9d09-2b2e894cf0b9" />
 
 ### AI 서버 내부 구조
 
