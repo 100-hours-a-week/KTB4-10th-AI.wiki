@@ -468,9 +468,10 @@ AI서버는 서비스 전체에서 조건을 입력받아 가이드북을 생성
 
 ### 3.2 클라이언트, 백엔드, AI 서버 간 통신 구조
 
-AI 서버는 클라이언트와 직접 통신하지 않고 모든 요청은 백엔드를 거쳐서 AI 서버에 도달한다.
+AI 서버는 클라이언트와 직접 통신하지 않고 모든 요청은 백엔드를 거쳐서 AI 서버에 도달한다.  
+백엔드가 AI 서버 상태를 반복 조회(폴링)해 앱에 전달한다.
 
-<img alt="image" src="https://github.com/user-attachments/assets/10011c42-1c6c-4b1a-a542-f4283a7fcff5" />
+<img alt="image" src="https://github.com/user-attachments/assets/07598da3-d9d5-4c33-aa2b-b1901740f122" />
 
 
 ### 3.3 AI 서버 내부 구조
