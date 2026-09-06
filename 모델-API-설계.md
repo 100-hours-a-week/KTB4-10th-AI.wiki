@@ -482,3 +482,217 @@ AI 서버는 클라이언트와 직접 통신하지 않고 모든 요청은 백�
 
 
 ## 4. API 호출 예시 
+### 1. `POST /guidebooks`
+
+#### 성공 - 정상 생성
+
+**요청**
+```
+curl -X POST http://127.0.0.1:8000/guidebooks \
+  -H "Content-Type: application/json" \
+  -d '{
+    "region": {"province":"경상북도","city":"경주시"},
+    "start_date":"26.10.10","end_date":"26.10.12",
+    "companion":"couple","people_count":2,
+    "preferences":{"large_category":["힐링"],"mid_category":{"힐링":["조용한 곳"]}}
+  }'
+```
+**실제 응답 : HTTP 202**
+```
+{"message":"guidebook_accepted","data":{"job_id":"job_2cc2c9f9","status":"pending","remaining_quota":4}}
+```
+#### 실패 1 - 과거 날짜
+
+**요청**: 위와 동일하되 `"start_date":"26.01.01","end_date":"26.01.02"`
+
+**실제 응답 : HTTP 400**
+```
+{"message":"invalid_date_range","data":null}
+```
+#### 실패 2 - 이번 달 생성 횟수 소진
+
+**요청**: 위와 동일한 형식(quota가 0인 상태에서 호출)
+
+**실제 응답 : HTTP 422**
+```
+{"message":"quota_exceeded","data":null}
+```
+### 2. `GET /guidebooks/{job_id}`
+
+#### 성공 - 완료 조회
+
+**요청**
+```
+curl http://127.0.0.1:8000/guidebooks/job_2cc2c9f9
+```
+**실제 응답 : HTTP 200**
+```
+{
+  "message": "guidebook_completed",
+  "data": {
+    "status": "completed",
+    "summary": {"region": "경주시", "period": "26.10.10 - 26.10.12", "duration_label": "2명"},
+    "days": [{"day": 1, "representative": "첨성대", "place_count": 1}],
+    "itinerary": [{
+      "day": 1, "date": "2026-10-12",
+      "places": [{
+        "order": 1, "time": "09:00", "content_id": "126508", "name": "첨성대", "category": "문화",
+        "description": "동양에서 가장 오래된 천문대",
+        "recommend_reason": "조용한 곳을 선호하셔서 이른 아침으로 배치했어요",
+        "tip": "오전 9시 이전이면 한산해요", "duration_minutes": 60,
+        "address": "경상북도 경주시 인왕동",
+        "coordinates": {"lat": 35.8347, "lng": 129.219},
+        "image_url": "https://example.com/126508.jpg",
+        "source": "tourapi", "event_end_date": null
+      }]
+    }],
+    "events": [{"event_id": "ev_221", "name": "신라문화제", "period": "26.10.12 - 26.10.14", "venue": "경주엑스포대공원"}],
+    "guidebook_id": "gb_50ed1941",
+    "job_id": "job_2cc2c9f9"
+  }
+}
+```
+#### 실패 1 - 존재하지 않는 job_id
+
+**요청**
+```
+curl http://127.0.0.1:8000/guidebooks/job_존재안함
+```
+**실제 응답 : HTTP 404**
+```
+{"message":"guidebook_not_found","data":null}
+```
+#### 실패 2 - 파이프라인 실패 상태 조회 (참고: HTTP 자체는 200)
+
+**요청**
+```
+curl http://127.0.0.1:8000/guidebooks/job_750ea871
+```
+**실제 응답 : HTTP 200**
+```
+{
+  "message": "guidebook_failed",
+  "data": {
+    "job_id": "job_750ea871", "status": "failed",
+    "steps": [
+      {"key": "finding_places", "label": "취향에 맞는 장소 찾는 중", "state": "done"},
+      {"key": "checking_events", "label": "기간 중 행사 확인하는 중", "state": "done"},
+      {"key": "building_itinerary", "label": "일정 짜는 중", "state": "running"},
+      {"key": "writing_reasons", "label": "추천 이유 쓰는 중", "state": "pending"}
+    ],
+    "error": {"type": "timeout", "message": "일정 생성 중 시간이 초과되었습니다."},
+    "retry_count": 0
+  }
+}
+```
+### 3. `POST /guidebooks/{job_id}/retry`
+
+#### 성공 - 정상 재시도
+
+**요청**
+```
+curl -X POST http://127.0.0.1:8000/guidebooks/job_750ea871/retry
+```
+**실제 응답 : HTTP 202**
+```
+{"message":"retry_accepted","data":{"job_id":"job_750ea871","status":"pending","retry_count":1}}
+```
+#### 실패 1 - 재시도 한도(3회) 초과
+
+**요청**: 같은 job_id로 4번째 재시도 호출
+
+**실제 응답 : HTTP 409**
+```
+{"message":"retry_limit_exceeded","data":null}
+```
+#### 실패 2 - 완료된 job에 재시도 시도
+
+**요청**: `completed` 상태인 job_id로 재시도 호출
+
+**실제 응답 : HTTP 409**
+```
+{"message":"invalid_state","data":null}
+```
+### 4. `POST /guidebooks/{guidebook_id}/regenerate`
+
+#### 성공 - 정상 재생성
+
+**요청**
+```
+curl -X POST http://127.0.0.1:8000/guidebooks/gb_50ed1941/regenerate \
+  -H "Content-Type: application/json" \
+  -d '{"feedback":"취향과 안 맞아요"}'
+```
+**실제 응답 : HTTP 202**
+```
+{"message":"regenerate_accepted","data":{"job_id":"job_4eec2914","status":"pending"}}
+```
+#### 실패 1 - feedback 누락
+
+**요청**
+```
+curl -X POST http://127.0.0.1:8000/guidebooks/gb_50ed1941/regenerate \
+  -H "Content-Type: application/json" -d '{}'
+```
+**실제 응답 : HTTP 400**
+```
+{"message":"missing_required_field","data":null}
+```
+#### 실패 2 - 생성 횟수 소진 상태에서 재생성 시도
+
+**실제 응답 : HTTP 422**
+```
+{"message":"quota_exceeded","data":null}
+```
+### 5. `POST /guidebooks/regions-recommendations`
+
+#### 성공 - 정상 추천
+
+**요청**
+```
+curl -X POST http://127.0.0.1:8000/guidebooks/regions-recommendations \
+  -H "Content-Type: application/json" \
+  -d '{
+    "preferences":{"large_category":["힐링"],"mid_category":{"힐링":["조용한 곳"]}},
+    "duration_days":3
+  }'
+```
+**실제 응답 : HTTP 200**
+```
+{
+  "message": "region_recommended",
+  "data": {
+    "regions": [
+      {"name": "경주", "province": "경상북도", "city": "경주시", "recommend_reason": "힐링 취향에 잘 맞는 역사·문화 도시예요."},
+      {"name": "안동", "province": "경상북도", "city": "안동시", "recommend_reason": "전통 마을이 잘 보존되어 있어요."},
+      {"name": "강진", "province": "전라남도", "city": "강진군", "recommend_reason": "유적과 바다가 가까이 있어요."}
+    ]
+  }
+}
+```
+#### 실패 1 - 필수값(preferences) 누락
+
+**실제 응답 : HTTP 400**
+```
+{"message":"missing_required_field","data":null}
+```
+#### 실패 2 - 대분류-중분류 매핑 오류
+
+**요청**: `large_category`에 "문화"가 있지만 `mid_category`엔 "힐링"만 존재
+
+**실제 응답 : HTTP 400**
+```
+{"message":"invalid_preference_mapping","data":null}
+```
+### 6. `GET /health`
+
+#### 성공 - 서버 정상
+
+**요청**
+```
+curl http://127.0.0.1:8000/health
+```
+**실제 응답 : HTTP 200**
+```
+{"message":"health_ok","data":null}
+```
