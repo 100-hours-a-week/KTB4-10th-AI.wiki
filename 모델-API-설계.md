@@ -472,14 +472,14 @@ AI 서버는 클라이언트와 직접 통신하지 않고 모든 요청은 백�
 
 상태 확인 또한 “클라이언트→백엔드”, “백엔드→AI서버” 두 겹의 폴링으로 이뤄진다.
 
-<img height="298" alt="diagram1" src="https://github.com/user-attachments/assets/156592a7-091e-4011-87fd-247da8e13619" />
+<img alt="diagram1" src="https://github.com/user-attachments/assets/156592a7-091e-4011-87fd-247da8e13619" />
 
 
 ### AI 서버 내부 구조
 
 실제 장소 또는 행사 데이터는 외부 공공 API에서 가져온다.
 
-<img height="1120" alt="image" src="https://github.com/user-attachments/assets/1e4af38f-3f81-40ee-8e1f-e6fe5b02fb35" />
+<img alt="image" src="https://github.com/user-attachments/assets/1e4af38f-3f81-40ee-8e1f-e6fe5b02fb35" />
 
 
 
