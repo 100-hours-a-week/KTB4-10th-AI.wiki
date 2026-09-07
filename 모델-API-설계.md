@@ -9,7 +9,7 @@
 Request Method | URL | 기능 설명
 -- | -- | --
 POST | /guidebooks| 가이드북 생성 요청
-GET | /guidebooks/{job_id} | 가이드북 상태 조회
+GET | /guidebooks/{job_id} | 가이드북 생성 상태 조회
 POST | /guidebooks/{job_id}/retry | 가이드북 생성 실패시 재시도
 POST | /guidebooks/{guidebook_id}/regenerate | 가이드북 재생성
 POST | /guidebooks/regions-recommendations | 가이드북 지역 추천
