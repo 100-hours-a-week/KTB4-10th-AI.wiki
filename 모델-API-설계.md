@@ -8,11 +8,11 @@
 
 Request Method | URL | 기능 설명
 -- | -- | --
-POST | /guidebooks| 가이드북 생성 요청
-GET | /guidebooks/{job_id} | 가이드북 생성 상태 조회
-POST | /guidebooks/{job_id}/retry | 가이드북 생성 실패시 재시도
-POST | /guidebooks/{guidebook_id}/regenerate | 가이드북 재생성
-POST | /guidebooks/regions-recommendations | 가이드북 지역 추천
+POST | /guidebooks-generations| 가이드북 생성 요청 접수
+GET | /guidebooks-generations/{job_id} | 가이드북 생성 상태 조회
+POST | /guidebooks-generations/{job_id}/retry | 가이드북 생성 실패시 재시도
+POST | /guidebooks-generations/{guidebook_id}/regenerate | 가이드북 재생성
+POST | /guidebooks-generations/regions-recommendations | 가이드북 지역 추천
 GET | /health | 서버 상태 확인
 
 ## 2. API 명세서
