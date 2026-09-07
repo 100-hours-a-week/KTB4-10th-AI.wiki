@@ -263,6 +263,8 @@ Path Parameter :job_id
 ### 3) `POST` `/guidebooks/{job_id}/retry`
 - 가이드북 생성 실패시 재시도
 - 재시도 요청 시도는 생성횟수를 차감하지 않기 때문에 가이드북 생성과 다른 엔드포인트로 둠
+- 횟수 제한: 실패 후 최대 3회 재시도
+
 #### 요청
 
 **헤더**
@@ -300,7 +302,7 @@ Path Parameter :job_id
   "data": null
 }
 ```
-~~409 재시도는 최대 3회까지 가능~~
+409 재시도는 최대 3회까지 가능
 ```
 {
   "message": "retry_limit_exceeded",
