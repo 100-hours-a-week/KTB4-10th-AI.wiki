@@ -8,16 +8,16 @@
 
 Request Method | URL | 기능 설명
 -- | -- | --
-POST | /guidebook/generate | 가이드북 생성 요청
-GET | /guidebook/{job_id} | 가이드북 상태 조회
-POST | /guidebook/{job_id}/retry | 가이드북 생성 실패시 재시도
-POST | /guidebook/{guidebook_id}/regenerate | 가이드북 재생성
-POST | /region/recommend | 가이드북 지역 추천
+POST | /guidebooks| 가이드북 생성 요청
+GET | /guidebooks/{job_id} | 가이드북 상태 조회
+POST | /guidebooks/{job_id}/retry | 가이드북 생성 실패시 재시도
+POST | /guidebooks/{guidebook_id}/regenerate | 가이드북 재생성
+POST | /guidebooks/regions-recommendations | 가이드북 지역 추천
 GET | /health | 서버 상태 확인
 
 ## 2. API 명세서
 
-### 1) `POST` `/guidebook/generate`
+### 1) `POST` `/guidebooks`
 
 - 입력된 정보(지역,기간,동행,인원수,취향)를 바탕으로 가이드북을 생성한다.
 
@@ -89,7 +89,7 @@ preferences.travel_style | string[] | x | 취향 여행스타일
   "data": null
 }
 ```
-400 선택한 대분류에 해당하는 중분류가 없습니다.
+400 대분류-중분류 매칭 오류
 ```
 {
   "message": "invalid_preference_mapping",
@@ -132,7 +132,7 @@ preferences.travel_style | string[] | x | 취향 여행스타일
   "data": null
 }
 ```
-### 2) `GET` `/guidebook/{id}`
+### 2) `GET` `/guidebooks/{job_id}`
 - 가이드북 생성 상태 조회 (생성중, 완료, 실패)
 #### 요청
 
@@ -142,7 +142,7 @@ preferences.travel_style | string[] | x | 취향 여행스타일
 
 **Body**: 없음
 
-Path Parameter : generating_job_id
+Path Parameter :job_id
 
 #### 응답
 
@@ -184,7 +184,6 @@ Path Parameter : generating_job_id
     { "day": 2, "representative": "감은사지", "place_count": 4 },
     { "day": 3, "representative": "교촌마을", "place_count": 3 }
   ],
-  "content_html": "<article class=\"guidebook\">…</article>",
   "itinerary": [
     {
       "day": 1,
@@ -261,8 +260,9 @@ Path Parameter : generating_job_id
 "data": null
 }
 ```
-### 3) `POST` `/guidebook/{job_id}/retry`
+### 3) `POST` `/guidebooks/{job_id}/retry`
 - 가이드북 생성 실패시 재시도
+- 재시도 요청 시도는 생성횟수를 차감하지 않기 때문에 가이드북 생성과 다른 엔드포인트로 둠
 #### 요청
 
 **헤더**
@@ -300,14 +300,14 @@ Path Parameter : generating_job_id
   "data": null
 }
 ```
-409 재시도는 최대 3회까지 가능
+~~409 재시도는 최대 3회까지 가능~~
 ```
 {
   "message": "retry_limit_exceeded",
   "data": null
 }
 ```
-### 4) `POST` `/guidebook/{guidebook_id}/regenerate`
+### 4) `POST` `/guidebooks/{guidebook_id}/regenerate`
 
 - 가이드북 생성 후 수정 요청사항 반영하여 재생성
 
@@ -377,7 +377,7 @@ feedback | string | o | 수정 요청 내용, 최대 200자
   "data": null
 }
 ```
-### 5) `POST` `/region/recommend`
+### 5) `POST` `/guidebooks/regions-recommendations`
 
 - 가이드북 지역 추천
 
@@ -427,7 +427,7 @@ duration_days | integer | o | 여행 일수
   "data": null
 }
 ```
-400 선택한 대분류에 해당하는 중분류가 없습니다.
+400 대분류-중분류 매칭 오류
 ```
 {
   "message": "invalid_preference_mapping",
