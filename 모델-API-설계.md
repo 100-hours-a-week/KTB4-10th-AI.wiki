@@ -479,8 +479,7 @@ AI 서버는 클라이언트와 직접 통신하지 않고 모든 요청은 백�
 
 실제 장소 또는 행사 데이터는 외부 공공 API에서 가져온다.
 
-<img alt="image" src="https://github.com/user-attachments/assets/1e4af38f-3f81-40ee-8e1f-e6fe5b02fb35" />
-
+<img alt="image" src="https://github.com/user-attachments/assets/5bd58bf0-ea93-4f47-89a5-bc3b2f891948" />
 
 
 ## 4. API 호출 예시 
