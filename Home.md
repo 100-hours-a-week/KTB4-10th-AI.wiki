@@ -21,10 +21,21 @@
 
 <br />
 
+## 승인
+| 단계 | 승인 여부 |
+| [1](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/%EB%AA%A8%EB%8D%B8-API-%EC%84%A4%EA%B3%84) | O | 
+| [2](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94) | O |
+| [3](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94) | O |
+| [4]() |  |
+| [5]() |  | 
+
+<br />
+
 ## 개발 일정
 | 기간 | 주요 작업 |
 |------|-------------|
 | MM/DD ~ | 작업 내용 작성 |
+
 
 <br />
 
