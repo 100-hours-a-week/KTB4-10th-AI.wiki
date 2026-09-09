@@ -54,33 +54,49 @@
  
 ### 흐름
  
-```
-                  [사용자 조건]
-                        │
-        ┌───────────────┴───────────────┐
-        │         추천 모듈              │
-        │   ┌──────────┐  ┌──────────┐  │
-        │   │ 장소 추천 │  │ 행사 추천 │  │  ← 서로 독립, 병렬 가능
-        │   │ TourAPI  │  │ TourAPI  │  │
-        │   └──────────┘  └──────────┘  │
-        └───────────────┬───────────────┘
-                        │
-        ┌───────────────┴───────────────┐
-        │         생성 모듈              │
-        │   ┌──────────┐                │
-        │   │ 일정 작성 │  LLM 추론       │
-        │   └────┬─────┘                │
-        │        ▼                      │
-        │   ┌──────────────┐            │
-        │   │ 추천 이유 작성│  LLM 생성   │  ← 장소별 병렬 생성
-        │   └──────────────┘            │
-        └───────────────┬───────────────┘
-                        │
-                   [가이드북]
- 
-  실패 시 ────────┐          재생성 요청 ────────┐
-                 ▼                             ▼
-            해당 단계부터                  일정 작성부터
+```mermaid
+flowchart TD
+    Start([생성 요청])
+
+    subgraph Rec[추천 모듈 - 병렬]
+        Place[장소 추천<br/>TourAPI 조회]
+        Event[행사 확인<br/>TourAPI 조회]
+    end
+
+    Fallback{조회 결과<br/>0건?}
+    Wider[시/도로 범위 확장<br/>재조회]
+    Suggest[대체 지역 선별<br/>LLM]
+    NoResult([장소 없음])
+
+    subgraph Gen[생성 모듈 - 순차]
+        Plan[일정 작성<br/>LLM]
+        Reason[추천 이유 작성<br/>LLM · 장소별 병렬]
+        Meta[제목 · 테마 · 표지<br/>LLM · 1회]
+    end
+
+    Retry{오류?}
+    Done([가이드북 완성])
+
+    Start --> Place
+    Start --> Event
+
+    Place --> Fallback
+    Fallback -->|예| Wider
+    Wider -->|후보 있음| Suggest
+    Wider -->|후보 없음| NoResult
+    Suggest --> NoResult
+
+    Fallback -->|아니오| Plan
+    Event --> Plan
+
+    Plan --> Retry
+    Retry -->|예| Plan
+    Retry -->|아니오| Reason
+    Reason --> Meta
+    Meta --> Done
+
+    Regen([재생성 요청]) -.->|수정 요청 있음| Plan
+    Regen -.->|제목만| Done
 ```
  
 ### 모듈 내부의 실행 특성이 다르다
