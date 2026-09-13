@@ -6,10 +6,12 @@
 <br />
 
 ## 목차
+> - [설계 문서](#설계-문서)
+> - [승인 여부](#승인-여부)
 > - [개발 일정](#개발-일정)
 > - [기술 스택](#기술-스택)
 
-## 설계문서
+## 설계 문서
 > - [모델 API 설계](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/%EB%AA%A8%EB%8D%B8-API-%EC%84%A4%EA%B3%84)
 > - [모델 추론 성능 최적화](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94)
 > - [서비스 아키텍처 모듈화](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94)
@@ -21,25 +23,35 @@
 
 <br />
 
-## 승인
+## 승인 여부
 | 단계 | 승인 여부 |
 |:---:|:---:|
-| [1](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/%EB%AA%A8%EB%8D%B8-API-%EC%84%A4%EA%B3%84) | O | 
-| [2](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94) | O |
-| [3](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94) | O |
-| [4]() | O |
-| [5]() |  | 
+| [1단계](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/%EB%AA%A8%EB%8D%B8-API-%EC%84%A4%EA%B3%84) | O | 
+| [2단계](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/%EB%AA%A8%EB%8D%B8-%EC%B6%94%EB%A1%A0-%EC%84%B1%EB%8A%A5-%EC%B5%9C%EC%A0%81%ED%99%94) | O |
+| [3단계](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%AA%A8%EB%93%88%ED%99%94) | O |
+| [4단계](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/%EB%A9%80%ED%8B%B0%EC%8A%A4%ED%85%9D-AI-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8) | O |
+| [5단계](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/%EB%8D%B0%EC%9D%B4%ED%84%B0-%EC%BB%A8%ED%85%8D%EC%8A%A4%ED%8A%B8-%EB%B3%B4%EA%B0%95-%EC%84%A4%EA%B3%84) |  | 
+| [6단계](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/%ED%91%9C%EC%A4%80%ED%99%94%EB%90%9C-%EB%8F%84%EA%B5%AC-%ED%86%B5%ED%95%A9-%EB%B0%8F-%EC%99%B8%EB%B6%80-API-%ED%99%9C%EC%9A%A9) |  |
+| [7단계](https://github.com/100-hours-a-week/KTB4-10th-AI/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%EC%9D%B8%ED%94%84%EB%9D%BC-%ED%99%95%EC%9E%A5%EC%84%B1%EA%B3%BC-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EA%B3%84) |  |
 
 <br />
 
 ## 개발 일정
 | 기간 | 주요 작업 |
 |------|-------------|
-| MM/DD ~ | 작업 내용 작성 |
-
+| 26/08/24 ~ 26/08/28 | 기획 |
+| 26/08/31 ~ 26/09/11 | 설계 |
+| 26/09/14 ~ 26/09/25 | MVP 개발 |
+| 26/09/28 ~ 26/10/02 | 1차 배포 및 출시 |
+| 26/10/05 ~ 26/10/16 | v2 업데이트 개발 |
+| 26/10/19 ~ 26/10/23 | 2차 업데이트 배포 |
+| 26/10/26 ~ 26/11/06 | v3 업데이트 개발 |
+| 26/11/09 ~ 26/11/13 | 3차 업데이트 배포 |
+| 26/11/16 | 문서 총 정리 및 최종 점검 |
 
 <br />
 
 ## 기술 스택
 - Python
 - FastAPI
+- LangGraph
