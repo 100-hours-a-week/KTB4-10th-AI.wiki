@@ -1,6 +1,6 @@
 # KGB AI Wiki
 
-### [KGB (Korean-culture Guide Book)](https://kguidebook.site/)
+### [KGB (Korean-culture Guide Book)]()
 [AI Repository](https://github.com/100-hours-a-week/KTB4-10th-AI)
 
 <br />
